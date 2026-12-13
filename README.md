@@ -1,4 +1,4 @@
-# SISYPHUS
+# 03 · Card Pairs
 Stamina-Loop Battler
 
 ## Run
