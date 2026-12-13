@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151a1c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>SISYPHUS · Stamina-Loop Battler</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"></head>
+<body><main><header><span>Permutation 03 / 10</span><button id="rules">Rules</button></header><h1 id="name"></h1><h2 id="title"></h2><p id="goal"></p><section id="stats" aria-label="Run counters"></section><section id="board" aria-label="Board"></section><div id="summary"></div><section class="tray"><div class="row"><span class="label" id="phase"></span><button id="inspect" class="link">Inspect state</button></div><div id="fields"></div><div class="row"><span id="forecast" aria-live="polite"></span><button id="diff" class="link">Preview</button></div><footer><button id="reset">Restart</button><button id="commit">Commit</button></footer></section><small id="save"></small></main><aside id="game-update" hidden><button>Load update</button></aside><dialog id="modal"><div class="row"><h2 id="dialog-title"></h2><button id="close">Close</button></div><pre id="details"></pre></dialog><script type="text/plain" id="rule-text">Choose Play and one or two cards, or Reclaim to refresh the hand at the cost of one escalation. E is energy cost. Match two α for bonus damage or two γ for block. Preview includes any passive triggered this turn.
+
+Permutation 3 — The Stamina-Loop Battler (Code Name: SISYPHUS)
+Exact State Schema & Initial Setup
+Combatants: enemyHP = 24 ; playerHP = 12 (max 12); escalation = 1 (Defeat at ≥ 12 at end of
+Enemy Phase; Breakpoints at 4 and 8 add +1 permanent Enemy Attack).
+Turn Resources: energy = 3 (resets each turn, no carryover); playLimit = 2 .
+Passive Threshold Rack (evaluated once per turn against summed Tags of cards played that turn):
+Passive-1 : [2α] → Deal 3 Damage; [2α + 1β] → Deal +4 additional Damage (7 total).
+Passive-2 : [2γ] → Gain 3 Block; [2γ + 1δ] → Cancel Enemy Escalation +1 this turn.
+
+Enemy Pattern Cycle ( baseAtk = 3 + breakpointsCrossed ): Turn % 3 == 1: Attack baseAtk ; == 2:
+Attack baseAtk + 2 ; == 0: Heal Enemy +2 & Attack baseAtk - 1 .
+Complete Enumerated 6-Card Starting Hand (Binary READY / SPENT)
+Card ID        Cost       Primary Effect                                   Tags            Initial State
+CARD-1         2          Deal 3 Damage                                    [α, β]          READY
+CARD-2         1          Gain 3 Block                                     [α, γ]          READY
+CARD-3         1          Deal 2 Damage                                    [α, δ]          READY
+CARD-4         2          Gain 5 Block                                     [γ, δ]          READY
+CARD-5         0          Deal 1 Damage; Gain 1 Block                      [β, γ]          READY
+
+Card ID           Cost      Primary Effect                                    Tags              Initial State
+CARD-6            1         Deal 2 Damage; Reduce next Enemy Attack by         [β, δ]           READY
+1
+Deterministic Resolution Algorithm (Per Turn)
+1. Planning: Choose Option A (Play): select 1–2 READY cards with total Cost ≤ 3 Energy (mandatory Reclaim
+if 0 READY cards). OR Option B (Reclaim): flip ALL SPENT cards to READY, advance escalation += 1
+immediately (updating Breakpoints before Enemy Phase), set playLimit = 1 and energy = 2 , select
+0–1 READY card.
+2. Player Resolution: Execute Primary Effects in selection order, then fire all met Passive Threshold tiers for
+0 Energy. Move committed cards to SPENT; reset Tags to 0. If enemyHP ≤ 0 → VICTORY.
+3. Enemy Phase: Execute current Pattern. playerHP -= max(0, enemyAtk - block) . If playerHP ≤
+0 → DEFEAT. Advance escalation += 1 (unless cancelled by Passive-2 Tier 2). If escalation ≥ 12
+→ DEFEAT.
+4. Refresh: Reset block = 0 , energy = 3 , playLimit = 2 . Advance Pattern index.</script><script type="module" src="./src/ui.js"></script><script type="module" src="./src/pwa.js"></script></body></html>
