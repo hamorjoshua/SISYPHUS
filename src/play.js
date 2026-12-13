@@ -1,4 +1,4 @@
-import { cards } from "./rules.js";
+import { cards as engineCards } from "./rules.js";
 import {
   board,
   caption,
@@ -9,6 +9,13 @@ import {
   sum,
   track,
 } from "./pieces.js";
+import { symbol, tagLabel } from "./symbols.js";
+
+// Translate the displayed tags without changing the combinations evaluated by the engine.
+const cards = engineCards.map(([tags, ...effects]) => [
+  Array.from(tags, tagLabel).join(""),
+  ...effects,
+]);
 export const objective = "Defeat the target before escalation hits 12.";
 export const guide = [
   [
@@ -17,19 +24,17 @@ export const guide = [
   ],
   [
     "Pair cards",
-    "Spend up to 3 energy on one or two ready cards. Tap a selected card to remove it. You lose at 0 health. Block only lasts for this turn. Try Force and Guard together on turn one.",
+    "Spend up to 3 energy on one or two ready cards. Tap a selected card to remove it. You lose at 0 health. Block only lasts for this turn. Try cards 1 and 2 together on turn one.",
   ],
   [
     "Match the symbols",
-    "Two α give +3 damage, or +7 with β. Two γ give +3 block and cancel the regular escalation increase if δ is present.",
+    "Two A tags give +3 damage, or +7 with B. Two C tags give +3 block. Add D to those two C tags to stop escalation this turn.",
   ],
   [
     "Recover your hand",
     "Reclaim refreshes all spent cards. It immediately adds 1 escalation, leaving 2 energy and one optional play before the attack.",
   ],
 ];
-const names = ["Force", "Guard", "Drive", "Bastion", "Counter", "Feint"];
-const glyphs = ["zap", "shield", "wind", "castle", "refresh-cw", "feather"];
 const card = (i) => "Card " + (i + 1);
 const attack = (s, reclaim) =>
   3 +
@@ -46,8 +51,8 @@ export const ending = (s) =>
   s.result === "Victory"
     ? "The target fell before its next attack."
     : s.integrity <= 0
-      ? "You ran out of health. Match two γ to gain extra block."
-      : "Escalation reached 12. Match two γ with δ to slow it down.";
+      ? "You ran out of health. Match two C tags to gain extra block."
+      : "Escalation reached 12. Match two C tags with D to slow it down.";
 export function view(s, m, d) {
   const forced = s.spent.length === 6,
     reclaim = forced || !!d.reclaim,
@@ -77,12 +82,12 @@ export function view(s, m, d) {
           .filter(Boolean)
           .join(" · ");
         return pick(
-          `<span class="cardtop"><b>${icon("zap")}${cost}</b><span>${tag}</span></span>
-    <span class="etch">${icon(glyphs[i])}</span><strong>${names[i]}</strong><small>${spent ? "Spent" : effect}</small>`,
+          `<span class="cardtop"><b>${icon("zap")}${cost}</b><span>${tag.split("").join(" ")}</span></span>
+    <span class="etch">${Array.from(tag, symbol).join("")}</span><strong>${card(i)}</strong><small>${spent ? "Spent" : effect}</small>`,
           can ? { reclaim, hand: update } : null,
           on,
           "paper " + (spent ? "spent" : ""),
-          `${names[i]}, ${cost} energy, ${tag}, ${effect}${spent ? ", spent" : ""}`,
+          `${card(i)}, ${cost} energy, ${tag.split("").join(" and ")}, ${effect}${spent ? ", spent" : ""}`,
         );
       })
       .join("")}</div>`,
@@ -107,8 +112,8 @@ export function view(s, m, d) {
       `${left} play${left === 1 ? "" : "s"} left`,
     ) +
     track(budget, reclaim ? 2 : 3) +
-    `<div class="combo ${combo("α") ? "lit" : ""}"><b>α α</b> +${tags.includes("β") ? 7 : 3} damage <span>7 with β</span></div>
- <div class="combo ${combo("γ") ? "lit" : ""}"><b>γ γ</b> +3 block <span>${combo("γ") && tags.includes("δ") ? "Escalation stopped" : "δ stops escalation"}</span></div>`;
+    `<div class="combo ${combo("A") ? "lit" : ""}"><b>${symbol("A")} A A</b> +${tags.includes("B") ? 7 : 3} damage <span>7 with B</span></div>
+ <div class="combo ${combo("C") ? "lit" : ""}"><b>${symbol("C")} C C</b> +3 block <span>${combo("C") && tags.includes("D") ? "Escalation stopped" : "D stops escalation"}</span></div>`;
   return {
     board:
       bar +
@@ -124,7 +129,7 @@ export function view(s, m, d) {
       ? hand.length
         ? "Reclaim and play"
         : "Reclaim only"
-      : "Play " + hand.map((i) => names[i]).join(" + "),
+      : "Play " + hand.map(card).join(" + "),
     missing: "Pick a ready card",
   };
 }

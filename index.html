@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f6f3e9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>SISYPHUS · Stamina-Loop Battler</title>
+<title>03 · Card Pairs</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 </head>
@@ -28,29 +28,29 @@
       <button id="close" data-cmd="close" aria-label="Close"></button></div>
         <div id="body"></div>
     </dialog>
-    <script type="text/plain" id="rule-text">Choose Play and one or two cards, or Reclaim to refresh the hand at the cost of one escalation. E is energy cost. Match two α for bonus damage or two γ for block. Preview includes any passive triggered this turn.
+    <script type="text/plain" id="rule-text">Choose Play and one or two cards, or Reclaim to refresh the hand at the cost of one escalation. The bolt shows energy cost. Match two A for bonus damage or two C for block. Preview includes any passive triggered this turn.
 
-Permutation 3 — The Stamina-Loop Battler (Code Name: SISYPHUS)
+03 · Card Pairs
 Exact State Schema & Initial Setup
 Combatants: enemyHP = 24 ; playerHP = 12 (max 12); escalation = 1 (Defeat at ≥ 12 at end of
 Enemy Phase; Breakpoints at 4 and 8 add +1 permanent Enemy Attack).
 Turn Resources: energy = 3 (resets each turn, no carryover); playLimit = 2 .
 Passive Threshold Rack (evaluated once per turn against summed Tags of cards played that turn):
-Passive-1 : [2α] → Deal 3 Damage; [2α + 1β] → Deal +4 additional Damage (7 total).
-Passive-2 : [2γ] → Gain 3 Block; [2γ + 1δ] → Cancel Enemy Escalation +1 this turn.
+Passive-1 : [2A] → Deal 3 Damage; [2A + 1B] → Deal +4 additional Damage (7 total).
+Passive-2 : [2C] → Gain 3 Block; [2C + 1D] → Cancel Enemy Escalation +1 this turn.
 
 Enemy Pattern Cycle ( baseAtk = 3 + breakpointsCrossed ): Turn % 3 == 1: Attack baseAtk ; == 2:
 Attack baseAtk + 2 ; == 0: Heal Enemy +2 & Attack baseAtk - 1 .
 Complete Enumerated 6-Card Starting Hand (Binary READY / SPENT)
 Card ID        Cost       Primary Effect                                   Tags            Initial State
-CARD-1         2          Deal 3 Damage                                    [α, β]          READY
-CARD-2         1          Gain 3 Block                                     [α, γ]          READY
-CARD-3         1          Deal 2 Damage                                    [α, δ]          READY
-CARD-4         2          Gain 5 Block                                     [γ, δ]          READY
-CARD-5         0          Deal 1 Damage; Gain 1 Block                      [β, γ]          READY
+CARD-1         2          Deal 3 Damage                                    [A, B]          READY
+CARD-2         1          Gain 3 Block                                     [A, C]          READY
+CARD-3         1          Deal 2 Damage                                    [A, D]          READY
+CARD-4         2          Gain 5 Block                                     [C, D]          READY
+CARD-5         0          Deal 1 Damage; Gain 1 Block                      [B, C]          READY
 
 Card ID           Cost      Primary Effect                                    Tags              Initial State
-CARD-6            1         Deal 2 Damage; Reduce next Enemy Attack by         [β, δ]           READY
+CARD-6            1         Deal 2 Damage; Reduce next Enemy Attack by         [B, D]           READY
 1
 Deterministic Resolution Algorithm (Per Turn)
 1. Planning: Choose Option A (Play): select 1–2 READY cards with total Cost ≤ 3 Energy (mandatory Reclaim

@@ -1,12 +1,12 @@
 {
-  "name": "Stamina-Loop Battler",
-  "short_name": "SISYPHUS",
+  "name": "03 \u00b7 Card Pairs",
+  "short_name": "Card Pairs",
   "description": "Reduce target integrity to zero before escalation reaches 12.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#151a1c",
-  "theme_color": "#151a1c",
+  "background_color": "#f6f3e9",
+  "theme_color": "#f6f3e9",
   "icons": [
     {
       "src": "./icon-192.png",
