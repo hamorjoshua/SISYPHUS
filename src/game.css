@@ -1,0 +1,199 @@
+.window,
+.hand {
+  display: grid;
+  justify-content: center;
+  gap: clamp(8px, 2.2vw, 16px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: clamp(16px, 6vw, 38px) 12%;
+  container-type: inline-size;
+}
+.hand {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 14px 3%;
+  gap: 10px;
+}
+.choice.paper {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border: 2px solid var(--ink);
+  box-shadow:
+    0 3px 0 var(--ink),
+    0 7px 12px #18262839,
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px var(--line);
+  border-radius: 12px;
+  gap: 5px;
+  min-height: 135px;
+  padding: 12px 8px;
+  color: var(--ink);
+}
+.paper .cardtop {
+  align-self: stretch;
+  font-size: clamp(11px, 4cqw, 14px);
+  padding: 0 4px;
+  letter-spacing: 0.01em;
+}
+.paper .etch {
+  display: grid;
+  place-items: center;
+  position: relative;
+  border: 1px solid currentColor;
+  outline: 1px dashed currentColor;
+  outline-offset: 3px;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      transparent 0deg 9deg,
+      color-mix(in srgb, currentColor 24%, transparent) 10deg 12deg,
+      transparent 13deg 18deg
+    ),
+    var(--pale);
+  border-radius: 50%;
+  color: var(--main);
+  font-size: clamp(24px, 10cqw, 51px);
+  width: 2em;
+  height: 2em;
+  margin: 8px 0;
+}
+.etch .icon {
+  stroke-width: 1.8;
+  fill: var(--pale);
+}
+.paper strong {
+  font-size: clamp(18px, 5.8cqw, 30px);
+}
+.choice.paper small {
+  margin: 0;
+  font-weight: 660;
+  font-size: clamp(11px, 4cqw, 15px);
+}
+.paper .track {
+  width: 68%;
+  margin-top: 4px;
+}
+.paper .track i {
+  height: 5px;
+}
+.choice.paper.chosen {
+  background: #fff0be;
+  border-color: var(--ink);
+  box-shadow:
+    0 4px 0 var(--ink),
+    inset 0 0 0 4px var(--gold),
+    inset 0 0 0 5px var(--ink);
+  translate: 0 -3px;
+}
+.paper.chosen .etch {
+  background-color: var(--gold);
+  color: var(--ink);
+}
+.paper.chosen .cardtop b {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 5px;
+  padding: 1px 4px;
+}
+.paper:disabled {
+  background-color: #e3e3d4;
+  color: var(--dim);
+  border-style: dashed;
+}
+.paper.danger {
+  color: var(--bad);
+  background-color: #ffddd0;
+}
+.paper.danger .etch {
+  color: var(--bad);
+}
+.paper.marker {
+  justify-content: center;
+}
+@media (min-width: 880px) {
+  .hand {
+    padding: 24px 5%;
+    gap: 15px;
+  }
+}
+
+.hand .paper {
+  padding: 8px 5px;
+  min-height: 0;
+  gap: 4px;
+}
+.hand .cardtop {
+  font-size: clamp(12px, 4.3cqw, 19px);
+  padding: 0 3px;
+}
+.hand .cardtop b {
+  font-size: 0.9em;
+}
+.hand .etch {
+  font-size: clamp(17px, 5.8cqw, 32px);
+  margin: 4px 0;
+}
+.hand strong {
+  font-size: clamp(14px, 4.6cqw, 23px);
+}
+.hand .paper small {
+  font-size: clamp(11px, 3.2cqw, 14px);
+  min-height: 2.4em;
+  display: grid;
+  align-items: center;
+  max-width: 95%;
+}
+.hand .spent {
+  background: repeating-linear-gradient(135deg, #dddcd2 0 4px, #e8e7df 5px 9px);
+}
+.spent .etch {
+  filter: grayscale(1);
+}
+.combo {
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 10px 9px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+}
+.combo b {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  color: var(--main);
+}
+.combo span {
+  margin-left: auto;
+  color: var(--dim);
+  font-size: 12px;
+}
+.combo.lit {
+  background: #ffecaf;
+  border-color: #ca881d;
+}
+
+.hand .cardtop {
+  text-transform: none;
+}
+@media (max-width: 539px) {
+  .combo {
+    padding: 3px 7px;
+  }
+  .hand {
+    gap: 8px;
+    padding-block: 11px;
+  }
+  .hand .paper {
+    gap: 2px;
+    padding-block: 7px;
+  }
+  .hand .etch {
+    font-size: clamp(16px, 5.2cqw, 28px);
+  }
+  .hand .paper small {
+    min-height: 2.25em;
+  }
+  .choice:not(.paper) > .icon {
+    display: none;
+  }
+}
